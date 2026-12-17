@@ -29,7 +29,7 @@ function download(name: string, text: string) {
 
 const POSTER_BASE = "https://image.tmdb.org/t/p/w185";
 
-/** TMDB 포스터. 경로가 없거나 불러오지 못하면 빈 자리를 보여준다. */
+/** TMDB 포스터. 경로가 없거나 불러오지 못하면 빈 자리. */
 function Poster({ path }: { path: string | null }) {
   const [failed, setFailed] = useState(false);
   if (!path || failed) return <span className="poster-none">포스터 없음</span>;
@@ -213,10 +213,13 @@ export function ImportFlow() {
           </div>
           <div className="card">
             <h3>CSV 파일로 시작</h3>
-            <p className="muted small" style={{ marginTop: 6 }}>
+            <p className="muted" style={{ marginTop: 6 }}>
               수집 스크립트가 만든 CSV를 올려요. 별점 파일과 보고싶어요 파일을 함께 골라도 돼요. 파일은 이 브라우저에서만 읽어요.
             </p>
-            <input type="file" accept=".csv,text/csv" multiple onChange={(e) => void onFiles(e.target.files)} />
+            <label className="btn fill" style={{ marginTop: 6 }}>
+              CSV 파일 선택
+              <input className="sr" type="file" accept=".csv,text/csv" multiple onChange={(e) => void onFiles(e.target.files)} />
+            </label>
           </div>
         </>
       )}
@@ -261,7 +264,7 @@ export function ImportFlow() {
               <span>
                 <b>추정 매칭도 자동 포함</b>
                 <br />
-                <span className="muted small">연도가 같고 후보가 1개뿐인 경우예요. 번역명이 달라서 놓친 작품을 많이 잡아줘요.</span>
+                <span className="muted small">연도가 같고 후보가 1개뿐인 경우. 번역명이 달라서 놓친 작품을 많이 잡아줘요.</span>
               </span>
             </label>
             <label className="opt">

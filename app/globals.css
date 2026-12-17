@@ -1,4 +1,8 @@
-
+/*
+ * 왓챠투레터 디자인
+ * 색은 의미에 묶는다: 핑크 = 출발(왓챠피디아), 그린 = 도착·확정(Letterboxd), 주황 = 확인·주의.
+ * 바탕은 따뜻한 회색, 글자는 잉크색. 모서리는 각지게, 선은 가늘게.
+ */
 :root {
   --bg: #ecebe7;
   --card: #f7f6f3;
@@ -52,7 +56,7 @@ a:hover { text-decoration-thickness: 2px; }
 .topbar .brand { font: 700 16px var(--font-en); letter-spacing: 0.02em; text-decoration: none; }
 .topbar .side { font-size: 13px; color: var(--muted); }
 
-/* ---------- 버튼 ---------- */
+/* ---------- 버튼: 색이 아래로 내려가 15%만 남는다 ---------- */
 button, .btn, .bookmarklet {
   --fill: var(--card);
   position: relative; display: inline-block; overflow: hidden; isolation: isolate; cursor: pointer;
@@ -64,7 +68,7 @@ button::before, .btn::before, .bookmarklet::before {
   transform: translateY(0); transition: transform 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 button:hover:not(:disabled)::before, .btn:hover::before, .bookmarklet:hover::before,
-button:focus-visible::before, .btn:focus-visible::before { transform: translateY(85%); }
+button:focus-visible::before, .btn:focus-visible::before, .btn:focus-within::before { transform: translateY(85%); }
 .primary, .fill, .bookmarklet { --fill: var(--to); }
 .org { --fill: var(--warn); }
 button:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -74,7 +78,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   button::before, .btn::before, .bookmarklet::before { transition: none; }
 }
 
-/* ---------- PC 안내 ---------- */
+/* ---------- PC 안내 (터치 기기에서만) ---------- */
 .pc-notice { display: none; }
 @media (pointer: coarse) {
   .pc-notice {
@@ -209,13 +213,17 @@ label.opt input:checked::after { content: "✓"; font-size: 13px; font-weight: 8
 .downloads { display: grid; gap: 14px; margin-top: 20px; }
 .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
 
-footer { margin-top: 88px; padding-top: 22px; border-top: 1.5px solid var(--ink); color: var(--muted); font-size: 13px; line-height: 1.7; }
-footer p { margin: 0 0 8px; }
+footer { margin-top: 88px; padding-top: 22px; border-top: 1.5px solid var(--ink); color: var(--muted); font-size: 13px; line-height: 1.5; }
+footer p { margin: 0 0 2px; }
 code { background: var(--card-2); padding: 1px 6px; font-size: 0.88em; }
 
-
+/* 첫 화면 1단계: 좁은 칸에서도 버튼 글자가 줄바꿈되지 않게 */
 .timeline { grid-template-columns: 1.3fr 1fr 1fr 1fr; }
 .timeline .tools .row { gap: 10px; }
 .timeline .tools button, .timeline .tools .bookmarklet { white-space: nowrap; padding: 15px 16px; letter-spacing: 0.06em; width: 100%; text-align: center; }
 .timeline .tools code { white-space: nowrap; }
 @media (max-width: 720px) { .timeline { grid-template-columns: 1fr; } }
+
+footer a { color: var(--ink); }
+footer .tmdb { display: flex; align-items: center; gap: 8px 20px; flex-wrap: wrap; margin-top: 12px; }
+footer .tmdb img { display: block; height: 12px; width: auto; }

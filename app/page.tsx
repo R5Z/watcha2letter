@@ -1,6 +1,8 @@
 import { BookmarkletLink } from "@/components/BookmarkletLink";
 import { Footer } from "@/components/Footer";
 
+const REPO = process.env.NEXT_PUBLIC_REPO_URL;
+
 export default function Home() {
   return (
     <main>
@@ -51,7 +53,7 @@ export default function Home() {
           </li>
           <li>
             <h3>영화 확인</h3>
-            <p>영화 정보(TMDB)와 자동으로 매칭해요. 애매한 작품은 직접 선택하세요.</p>
+            <p>영화 정보(TMDB)와 자동으로 매칭해요. 애매한 작품은 포스터를 보고 직접 선택하세요.</p>
           </li>
           <li>
             <h3>Letterboxd에 올리기</h3>
@@ -74,18 +76,34 @@ export default function Home() {
         </h2>
         <ul className="rules">
           <li>
-            왓챠피디아 <b>비밀번호는 묻지 않아요.</b> 이미 로그인된 사용자의 브라우저에서만 읽어요.
+            <b>비밀번호를 요구하지 않습니다.</b> 데이터는 이미 로그인된 사용자의 브라우저에서만 읽어요.
           </li>
           <li>
-            별점과 코멘트는 서버에 저장하지 않아요. 매칭용으로 <b>제목과 연도</b>만 TMDB로 보내요.
+            별점과 코멘트는 서버에 저장하지 않고 <b>제목과 연도</b>만 매칭용으로 TMDB로 보내요.
           </li>
-          <li>코멘트는 기본으로 옮기지 않아요. Letterboxd에서 공개 리뷰로 남기고 싶다면 옵션에서 켤 수 있어요.</li>
-          <li>Letterboxd는 영화 중심 서비스예요. TV 시리즈·책·웹툰은 옮기지 않아요.</li>
+          <li>Letterboxd에서 공개 리뷰로 남기고 싶다면 코멘트 옮기기도 옵션에서 켤 수 있어요.</li>
+          <li>Letterboxd는 영화 중심 서비스로 TV 시리즈·책·웹툰 별점은 옮기지 않아요.</li>
+          {REPO && (
+            <li>
+              소스 코드가 공개돼 있어서 어떻게 동작하는지 직접 확인할 수 있어요.{" "}
+              <a href={REPO} target="_blank" rel="noreferrer">
+                GitHub에서 보기
+              </a>
+            </li>
+          )}
         </ul>
       </section>
 
       <p className="muted small" style={{ marginTop: 40 }}>
-        왓챠피디아의 내부 동작 방식이 바뀌면 수집이 되지 않을 수 있어요. 그럴 땐 hey@yoonjang.me 로 알려주세요.
+        왓챠피디아의 내부 방식이 바뀌면 수집이 동작하지 않을 수 있어요. 그럴 땐{" "}
+        {REPO ? (
+          <a href={`${REPO}/issues`} target="_blank" rel="noreferrer">
+            GitHub 이슈
+          </a>
+        ) : (
+          "이슈"
+        )}
+        로 알려주세요.
       </p>
       <Footer />
     </main>
