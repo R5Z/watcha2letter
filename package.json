@@ -1,0 +1,26 @@
+{
+  "name": "watcha2letter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "왓챠투레터 — 왓챠피디아 별점·보고싶어요를 Letterboxd 임포트 CSV로 옮기는 비상업 도구",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "next": "^16.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
