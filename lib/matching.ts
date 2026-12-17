@@ -27,12 +27,6 @@ function toCandidate(c: TmdbHit): Candidate {
   };
 }
 
-/**
- * 한글 제목+연도로 TMDB 영화를 찾는다. (파이썬 변환기의 classify와 같은 규칙)
- * - exact : 제목(한글/원제)이 정확히 일치하고 연도 차이 ≤ 1  → 자동 포함
- * - single: 연도 일치 검색 결과가 정확히 1건 (제목은 다름)   → 옵션 켜면 자동 포함
- * - none  : 그 외 → 사용자가 후보에서 고르거나 건너뜀
- */
 export async function classify(
   search: SearchFn,
   title: string,

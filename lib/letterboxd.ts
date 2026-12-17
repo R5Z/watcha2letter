@@ -1,12 +1,10 @@
 import type { MatchResult, WatchaItem } from "./types";
 
-/** Letterboxd 파일 크기 제한(1MB)보다 여유 있게 */
 export const MAX_BYTES = 900_000;
 
 export const RATING_FIELDS = ["tmdbID", "Title", "Year", "Rating", "WatchedDate", "Review"];
 export const WATCHLIST_FIELDS = ["tmdbID", "Title", "Year"];
 
-/** Letterboxd 안내대로 따옴표는 백슬래시로 이스케이프한다. */
 export function csvLine(row: (string | number)[]): string {
   return (
     row
@@ -30,7 +28,6 @@ export function cleanReview(text: string, spoiler: boolean): string {
   return spoiler ? `[스포일러] ${esc}` : esc;
 }
 
-/** 줄 단위로 크기를 재서 파일 여러 개로 나눈다. (각 파일에 헤더 포함) */
 export function chunkCsv(fields: string[], rows: (string | number)[][], maxBytes = MAX_BYTES): string[] {
   const enc = new TextEncoder();
   const header = csvLine(fields);
@@ -62,7 +59,6 @@ export interface ExportOptions {
   includeReviews: boolean;
 }
 
-/** 사용자가 후보에서 직접 고른 값: TMDB id, 또는 "skip" */
 export type Resolutions = Record<string, number | "skip">;
 
 export interface ExportResult {
@@ -85,7 +81,6 @@ export function matchKey(item: Pick<WatchaItem, "title" | "year">): string {
   return `${item.title}|${item.year ?? ""}`;
 }
 
-/** 이 항목에 쓸 TMDB id (자동 매칭 또는 사용자 선택). 없으면 null, 건너뜀이면 "skip". */
 export function resolveTmdb(
   item: WatchaItem,
   matches: Record<string, MatchResult>,

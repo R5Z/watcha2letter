@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** 이 사이트 주소를 심은 북마클릿 코드. 창은 클릭 순간에 먼저 열어야 팝업 차단을 피한다. */
 export function bookmarkletCode(appOrigin: string): string {
   return (
     "javascript:(function(){" +
@@ -22,7 +21,6 @@ export function BookmarkletLink() {
   useEffect(() => {
     const c = bookmarkletCode(window.location.origin);
     setCode(c);
-    // React는 props로 넘긴 javascript: 주소를 막으므로 DOM 속성으로 직접 지정한다.
     ref.current?.setAttribute("href", c);
   }, []);
 
@@ -32,7 +30,6 @@ export function BookmarkletLink() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      /* 클립보드 차단 시 무시 */
     }
   }
 

@@ -2,7 +2,6 @@ import { classify } from "./matching";
 import { matchKey } from "./letterboxd";
 import type { MatchResult, SearchFn, TmdbHit, WatchaItem } from "./types";
 
-// v2: 후보에 포스터 경로가 추가되어 v1 캐시는 쓰지 않는다.
 const CACHE_PREFIX = "w2l:match:v2:";
 
 function cacheGet(key: string): MatchResult | null {
@@ -18,8 +17,7 @@ function cacheSet(key: string, value: MatchResult) {
   try {
     localStorage.setItem(CACHE_PREFIX + key, JSON.stringify(value));
   } catch {
-    /* 저장 공간 부족·차단 시 무시 */
-  }
+    /* ignore */}
 }
 
 export function clearMatchCache() {
@@ -34,7 +32,7 @@ export function clearMatchCache() {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/** 프록시 검색 한 번. 429/5xx는 기다렸다가 다시 시도한다. */
+/** 프록시 검색 한 번. 429/5xx는 기다렸다가 다시 시도. */
 export const proxySearch: SearchFn = async (query, year) => {
   const qs = new URLSearchParams({ query });
   if (year != null) qs.set("year", String(year));
@@ -58,10 +56,6 @@ export const proxySearch: SearchFn = async (query, year) => {
   throw new Error("TMDB 요청이 계속 실패했어요. 잠시 후 다시 시도해주세요.");
 };
 
-/**
- * 영화 항목들의 TMDB 매칭을 동시 요청 수를 제한해서 수행한다.
- * 같은 제목+연도는 한 번만 검색하고, 결과는 이 브라우저(localStorage)에만 캐시한다.
- */
 export async function matchAll(
   items: WatchaItem[],
   onProgress: (done: number, total: number) => void,

@@ -92,7 +92,6 @@ export function ImportFlow() {
     [startMatching],
   );
 
-  // 왓챠피디아 탭(수집 스크립트)과의 연결
   useEffect(() => {
     setHasOpener(!!window.opener);
 
@@ -116,7 +115,6 @@ export function ImportFlow() {
     };
     window.addEventListener("message", onMessage);
 
-    // 수집 스크립트가 로드되는 시점을 모르므로, 연결될 때까지 주기적으로 "준비됨"을 알린다.
     const t = setInterval(() => {
       if (connected.current) return;
       try {

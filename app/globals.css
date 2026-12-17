@@ -217,7 +217,6 @@ footer { margin-top: 88px; padding-top: 22px; border-top: 1.5px solid var(--ink)
 footer p { margin: 0 0 2px; }
 code { background: var(--card-2); padding: 1px 6px; font-size: 0.88em; }
 
-/* 첫 화면 1단계: 좁은 칸에서도 버튼 글자가 줄바꿈되지 않게 */
 .timeline { grid-template-columns: 1.3fr 1fr 1fr 1fr; }
 .timeline .tools .row { gap: 10px; }
 .timeline .tools button, .timeline .tools .bookmarklet { white-space: nowrap; padding: 15px 16px; letter-spacing: 0.06em; width: 100%; text-align: center; }

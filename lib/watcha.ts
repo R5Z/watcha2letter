@@ -13,7 +13,6 @@ function toRating(v: string | undefined): number | null {
 }
 
 /**
- * 수집 스크립트(또는 이전 콘솔 스크립트)가 만든 CSV를 읽는다.
  * - 별점 CSV: ID,URL,Title,OriginalTitle,Type,Year,Directors,Rating,WatchedDate,RatedDate,Review,Spoiler
  * - 보고싶어요 CSV: ID,URL,Title,OriginalTitle,Type,Year,Directors  ("Rating" 열이 없으면 보고싶어요로 취급)
  */
