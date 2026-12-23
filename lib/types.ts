@@ -1,4 +1,3 @@
-/** 왓챠피디아에서 수집한 한 항목 (별점 또는 보고싶어요) */
 export interface WatchaItem {
   code: string;
   url: string;

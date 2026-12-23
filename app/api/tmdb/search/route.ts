@@ -6,11 +6,6 @@ export const dynamic = "force-dynamic";
 const TMDB = "https://api.themoviedb.org/3/search/movie";
 const LIMIT = Number(process.env.PROXY_RATE_LIMIT_PER_MIN) || 240;
 
-/**
- * 아주 단순한 IP별 분당 제한.
- * 서버리스에서는 인스턴스마다 따로 세므로 "대략적인 방어"일 뿐이다.
- * 트래픽이 늘면 Upstash Redis 같은 공유 저장소로 바꾼다.
- */
 const hits = new Map<string, { n: number; reset: number }>();
 function limited(ip: string): number {
   const now = Date.now();

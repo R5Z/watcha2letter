@@ -2,7 +2,7 @@
   "name": "watcha2letter",
   "version": "0.1.0",
   "private": true,
-  "description": "왓챠투레터 — 왓챠피디아 별점·보고싶어요를 Letterboxd 임포트 CSV로 옮기는 비상업 도구",
+  "description": "왓챠투레터 — 왓챠피디아 별점·보고싶어요를 Letterboxd 임포트 CSV로 옮기는 도구",
   "license": "MIT",
   "scripts": {
     "dev": "next dev",

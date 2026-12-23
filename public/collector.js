@@ -1,12 +1,3 @@
-/*
- * 왓챠투레터 수집 스크립트
- *
- * 북마클릿이 왓챠피디아(pedia.watcha.com) 페이지에서 이 파일을 불러와 실행한다.
- * - 로그인된 본인 브라우저 세션으로 본인 별점·보고싶어요를 읽는다.
- * - 비밀번호·쿠키·토큰은 읽거나 전송하지 않는다.
- * - 결과는 이 스크립트를 내려준 웹앱 창으로만 postMessage 한다. (그 외 서버로 전송하지 않음)
- * - 웹앱 창과 연결되지 않으면 CSV 파일 두 개를 내려받는다.
- */
 (function () {
   "use strict";
 
@@ -59,9 +50,7 @@
     });
   }
 
-  /* ---------- 웹앱 창과의 통신 ---------- */
-  // 웹앱 창이 "ready"를 보내기 전에는 아무것도 보내지 않는다.
-  // (보낸 메시지가 있으면 웹앱이 "연결됨"으로 보고 ready 신호를 멈추기 때문)
+
   var ready = false;
   var acked = false;
   var lastProgress = null;
@@ -96,7 +85,6 @@
     }
   });
 
-  /* ---------- 진행 표시 바 ---------- */
   var oldBar = document.getElementById("w2l-bar");
   if (oldBar) oldBar.remove();
   var bar = document.createElement("div");
@@ -121,7 +109,6 @@
     post({ type: "progress", text: text, done: done, total: total });
   }
 
-  /* ---------- API ---------- */
   async function api(path) {
     var url = path.indexOf("http") === 0 ? path : location.origin + path;
     for (var attempt = 0; ; attempt++) {
@@ -137,7 +124,6 @@
     }
   }
 
-  /** 첫 페이지가 성공하는 주소를 찾아 끝까지 읽는다. */
   async function collect(bases, label, onCount) {
     var lastErr = "";
     for (var i = 0; i < bases.length; i++) {
@@ -205,7 +191,6 @@
     };
   }
 
-  /* ---------- CSV (연결 실패 시 대체 경로) ---------- */
   function csvEsc(v) {
     return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
   }
@@ -234,7 +219,6 @@
     a.remove();
   }
 
-  /* ---------- 메인 ---------- */
   (async function main() {
     try {
       var link = document.querySelector('a[href*="/users/"]');
@@ -262,7 +246,6 @@
         ["tv_seasons", "TV"],
       ];
 
-      // 1) 별점 + 코멘트(감상일·리뷰)
       for (var i = 0; i < cats.length; i++) {
         var cat = cats[i][0];
         var type = cats[i][1];
@@ -293,7 +276,6 @@
         });
       }
 
-      // 2) 보고싶어요 (실패해도 별점은 계속 진행)
       var warning = "";
       for (var j = 0; j < cats.length; j++) {
         var wcat = cats[j][0];
@@ -322,7 +304,6 @@
       var nW = items.length - nR;
       say("수집 완료 — 별점 " + nR + "건, 보고싶어요 " + nW + "건");
 
-      // 웹앱 창으로 전달 (연결 확인 후), 안 되면 CSV 다운로드
       var deadline = Date.now() + 6000;
       while (!ready && Date.now() < deadline && appWin && !appWin.closed) await sleep(300);
       if (ready) {
